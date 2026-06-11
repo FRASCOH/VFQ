@@ -158,8 +158,11 @@ export default function GroupDetailPage() {
     const file = e.target.files?.[0];
     if (!file || !group) return;
 
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
     const fileExt = file.name.split('.').pop();
-    const filePath = `groups/${group.id}/cover.${fileExt}`;
+    const filePath = `${user.id}/group_${group.id}_cover.${fileExt}`;
 
     // Upload to avatars bucket (or create a groups bucket if we want, we will use the existing avatars bucket as public storage)
     const { error: uploadError } = await supabase.storage
